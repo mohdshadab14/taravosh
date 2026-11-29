@@ -1,6 +1,7 @@
 package learning._042_comparable_comparator_and_sorting.assignment;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * ASSIGNMENT 5 - Maps and Strings
@@ -16,22 +17,55 @@ public class Assignment05_SortMapAndStrings {
 
     public static Map<String, Integer> sortByValueDesc(Map<String, Integer> map) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        Map<String, Integer> result = new LinkedHashMap<>();
+
+        map.entrySet()
+                .stream()
+                .sorted(
+                        Map.Entry.<String, Integer>comparingByValue()
+                                .reversed()
+                                .thenComparing(Map.Entry.comparingByKey())
+                )
+                .forEach(entry -> result.put(entry.getKey(), entry.getValue()));
+
+        return result;
+
     }
 
     public static List<Map.Entry<String, Integer>> wordFrequencySorted(String sentence) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        Map<String, Integer> frequency = new HashMap<>();
+
+        for (String word : sentence.split("\\s+")) {
+            frequency.merge(word, 1, Integer::sum);
+        }
+
+        return frequency.entrySet()
+                .stream()
+                .sorted(
+                        Map.Entry.<String, Integer>comparingByValue()
+                                .reversed()
+                                .thenComparing(Map.Entry.comparingByKey())
+                )
+                .collect(Collectors.toList());
     }
 
     public static void sortByLastChar(List<String> words) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+
+        words.sort(
+                Comparator.comparing((String s) -> s.charAt(s.length() - 1))
+                        .thenComparing(Comparator.naturalOrder())
+        );
     }
 
     public static void sortIgnoreCase(List<String> words) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        words.sort(String.CASE_INSENSITIVE_ORDER);
     }
 
     public static void main(String[] args) {

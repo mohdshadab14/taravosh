@@ -6,7 +6,7 @@ import java.util.*;
 public class Demo01_ComparableBasics {
     public static void main(String[] args) {
         // 1. Built-in classes already implement Comparable
-        System.out.println("\"apple\".compareTo(\"banana\") = " + "apple".compareTo("banana")); // negative
+        System.out.println("\"apple\".compareTo(\"banana\") = " + "apple".compareTo("kanana")); // negative
         System.out.println("\"b\".compareTo(\"b\")          = " + "b".compareTo("b"));         // 0
         System.out.println("Integer.valueOf(9).compareTo(3) = " + Integer.valueOf(9).compareTo(3)); // positive
 

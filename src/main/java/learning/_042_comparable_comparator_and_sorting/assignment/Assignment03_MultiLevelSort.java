@@ -16,22 +16,33 @@ public class Assignment03_MultiLevelSort {
 
     public static Comparator<Employee> bySalaryDescThenName() {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        return Comparator.comparing(Employee::getSalary)
+                .reversed()
+                .thenComparing(Employee::getSalary);
+
     }
 
     public static Comparator<Employee> byDeptThenAgeDesc() {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        return Comparator.comparing(Employee::getAge)
+                .reversed()
+                .thenComparing(Employee::getDepartment);
     }
 
     public static Comparator<Employee> byNameLengthThenName() {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        return Comparator.comparingInt((Employee e) -> e.getName().length())
+                .thenComparing(Employee::getName);
     }
 
     public static void sortNullsLast(List<Double> values) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        values.sort(Comparator.nullsLast(Comparator.naturalOrder()));
+
     }
 
     public static void main(String[] args) {

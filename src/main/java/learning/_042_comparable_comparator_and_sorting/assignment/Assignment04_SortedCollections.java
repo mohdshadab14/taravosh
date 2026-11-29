@@ -17,22 +17,74 @@ public class Assignment04_SortedCollections {
 
     public static TreeSet<Employee> salaryOrderedSet(List<Employee> list) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        TreeSet<Employee> re = new TreeSet<>(
+                (a, b)->{
+                    if(a.getSalary()==b.getSalary()){
+                        return Integer.compare(a.getId(), b.getId());
+                    }else{
+                        return Double.compare(b.getSalary(), a.getSalary());
+                    }
+                }
+        );
+        for(Employee e : list){
+            re.add(e);
+        }
+        return re;
     }
 
     public static List<Employee> topN(List<Employee> list, int n) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        PriorityQueue<Employee> pq =
+                new PriorityQueue<>(Comparator.comparingDouble(Employee::getSalary));
+
+        for (Employee emp : list) {
+
+            pq.offer(emp);
+
+            if (pq.size() > n) {
+                pq.poll();
+            }
+        }
+
+        List<Employee> result = new ArrayList<>(pq);
+
+        result.sort(
+                Comparator.comparingDouble(Employee::getSalary).reversed()
+        );
+
+        return result;
     }
 
     public static Map<String, List<Employee>> groupByDeptSorted(List<Employee> list) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        Map<String, List<Employee>> result = new TreeMap<>();
+
+        for (Employee emp : list) {
+            result.computeIfAbsent(emp.getDepartment(), k -> new ArrayList<>())
+                    .add(emp);
+        }
+
+        // Sort employees by name within each department
+        for (List<Employee> employees : result.values()) {
+            employees.sort(Comparator.comparing(Employee::getName));
+        }
+
+        return result;
     }
 
     public static Double highestPaidBelow(List<Employee> list, double limit) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        TreeSet<Double> salaries = new TreeSet<>();
+
+        for (Employee emp : list) {
+            salaries.add(emp.getSalary());
+        }
+
+        return salaries.lower(limit);
     }
 
     public static void main(String[] args) {

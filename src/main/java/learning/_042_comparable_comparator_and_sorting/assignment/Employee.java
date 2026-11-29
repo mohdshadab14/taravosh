@@ -4,7 +4,7 @@ package learning._042_comparable_comparator_and_sorting.assignment;
  * Model class for the assignments. DO NOT change the fields/constructor.
  * Assignment 1 asks you to make this class Comparable.
  */
-public class Employee {
+public class Employee implements Comparable<Employee>{
     private final int id;
     private final String name;
     private final String department;
@@ -31,5 +31,10 @@ public class Employee {
     public String toString() {
         return String.format("Employee{id=%d, name=%s, dept=%s, salary=%.0f, age=%d}",
                 id, name, department, salary, age);
+    }
+
+    @Override
+    public int compareTo(Employee o) {
+        return Integer.compare(this.id, o.id);
     }
 }

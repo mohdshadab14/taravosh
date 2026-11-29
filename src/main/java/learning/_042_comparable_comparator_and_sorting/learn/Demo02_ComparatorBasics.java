@@ -3,6 +3,19 @@ package learning._042_comparable_comparator_and_sorting.learn;
 import java.util.*;
 
 /** Comparator = ordering defined OUTSIDE the class; you can have many. */
+
+@FunctionalInterface
+interface A{
+    public void hello();
+
+}
+//class B implements A{
+//    public void hello(){
+//        System.out.println("hello from Java");
+//    }
+//}
+
+
 public class Demo02_ComparatorBasics {
 
     // Style 1: separate named class
@@ -14,6 +27,20 @@ public class Demo02_ComparatorBasics {
     }
 
     public static void main(String[] args) {
+
+
+
+        A obj = new A(){
+            @Override
+            public void hello() {
+                System.out.println("hello from aonymous class");
+            }
+        };
+
+        obj.hello();
+
+
+
         List<Student> list = new ArrayList<>(List.of(
                 new Student(103, "Ravi", 78.5, "Delhi"),
                 new Student(101, "Anita", 91.0, "Mumbai"),
@@ -39,6 +66,13 @@ public class Demo02_ComparatorBasics {
         list.sort((a, b) -> a.getCity().compareTo(b.getCity()));
         System.out.println("\nBy city (lambda):");
         list.forEach(System.out::println);
+
+
+
+
+
+
+
 
         // Style 4: Comparator.comparing + method reference (preferred)
         list.sort(Comparator.comparing(Student::getName));

@@ -17,12 +17,20 @@ public class Assignment01_ComparableById {
 
     public static void sortNaturally(List<Employee> list) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+//        throw new UnsupportedOperationException("TODO");
+        Collections.sort(list);
     }
 
     public static Employee findById(List<Employee> sortedList, int id) {
         // TODO: binarySearch with a probe Employee(id, "", "", 0, 0)
-        throw new UnsupportedOperationException("TODO");
+        //throw new UnsupportedOperationException("TODO");
+        Employee e = new Employee(id, "", "", 0, 0);
+        int index = Collections.binarySearch(sortedList, e);
+        if (index >= 0) {
+            return sortedList.get(index);
+        }
+
+        return null;
     }
 
     public static void main(String[] args) {

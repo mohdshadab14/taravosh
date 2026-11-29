@@ -7,6 +7,7 @@ public class Demo05_TreeSetTreeMap {
     public static void main(String[] args) {
         // TreeSet with natural ordering (Student.compareTo -> id)
         Set<Student> byId = new TreeSet<>();
+        //HashSet, LinkedHashSet, TreeSet.
         byId.add(new Student(3, "C", 90, "X"));
         byId.add(new Student(1, "A", 80, "Y"));
         byId.add(new Student(2, "B", 70, "Z"));
@@ -14,6 +15,7 @@ public class Demo05_TreeSetTreeMap {
 
         // TreeSet with Comparator
         Set<Student> byMarks = new TreeSet<>(Comparator.comparingDouble(Student::getMarks).reversed());
+        //Set<Student> byId = new TreeSet<>();
         byMarks.addAll(byId);
         System.out.println("TreeSet marks desc: " + byMarks);
 
@@ -40,6 +42,7 @@ public class Demo05_TreeSetTreeMap {
 
         // TreeMap sorts by KEY
         Map<String, Integer> tm = new TreeMap<>(Comparator.reverseOrder());
+        //HashMap, TreeMap, LinkedMap
         tm.put("banana", 2); tm.put("apple", 5); tm.put("cherry", 1);
         System.out.println("\nTreeMap (keys desc): " + tm);
 

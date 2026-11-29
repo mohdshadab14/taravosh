@@ -19,14 +19,36 @@ public class Assignment02_ComparatorBasics {
     static class NameComparator implements Comparator<Employee> {
         @Override
         public int compare(Employee a, Employee b) {
-            throw new UnsupportedOperationException("TODO");
+
+            //throw new UnsupportedOperationException("TODO");
+            return a.getName().compareTo(b.getName());
         }
     }
 
-    public static void sortWithNamedClass(List<Employee> list) { /* TODO */ }
-    public static void sortWithAnonymousClass(List<Employee> list) { /* TODO */ }
-    public static void sortWithLambda(List<Employee> list) { /* TODO */ }
-    public static void sortWithMethodRef(List<Employee> list) { /* TODO */ }
+    public static void sortWithNamedClass(List<Employee> list) {
+        /* TODO */
+        Comparator<Employee> nameCom = new NameComparator();
+        Collections.sort(list, nameCom);
+    }
+    public static void sortWithAnonymousClass(List<Employee> list) {
+        /* TODO */
+        Collections.sort(list, new Comparator<Employee>() {
+
+            @Override
+            public int compare(Employee a, Employee b) {
+                return a.getName().compareTo(b.getName());
+            }
+        });
+
+    }
+    public static void sortWithLambda(List<Employee> list) {
+        /* TODO */
+        Collections.sort(list, (a, b)-> a.getName().compareTo(b.getName()) );
+    }
+    public static void sortWithMethodRef(List<Employee> list) {
+        /* TODO */
+        Comparator.comparing(Employee::getName);
+    }
 
     public static void main(String[] args) {
         List<Employee> l = SampleData.employees();

@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.stream.*;
 
 /** All the common ways to sort in Java. */
-public class Demo04_SortingApis {
+public class  Demo04_SortingApis {
     public static void main(String[] args) {
         // Primitives: Arrays.sort (dual-pivot quicksort). No Comparator allowed on int[]
         int[] prims = {5, 2, 9, 1};
@@ -50,7 +50,28 @@ public class Demo04_SortingApis {
         int idx = Collections.binarySearch(list, new Student(2, "?", 0, "?"));
         System.out.println("binarySearch id=2 -> index " + idx);
 
-        // Reverse / shuffle
+//        int[] a = {1 , 2, 3, 4, 5, 8, 10, 11, 13};
+//        for(int i =0; i<a.length; i++){
+//            if(a[i]==10){
+//                System.out.println(i);
+//            }
+//        }
+//        // Reverse / shuffle
+//        int k = 2;
+//        int left = 0; int right = a.length-1;
+//        while(left<=right){
+//            int mid = (left+right)/2;
+//            if(a[mid]==k) {
+//                System.out.println(mid);
+//                break;
+//            }else if(a[mid]>k){
+//                right = mid-1;
+//            }else{
+//                left = mid+1;
+//            }
+//        }
+
+
         Collections.reverse(list);
         System.out.println("reversed: " + ids(list));
     }
