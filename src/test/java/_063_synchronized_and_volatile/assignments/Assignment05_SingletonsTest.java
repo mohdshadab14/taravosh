@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import learning._063_synchronized_and_volatile.assignment.HolderSingleton;
+import learning._063_synchronized_and_volatile.assignment.LazySingleton;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

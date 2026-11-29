@@ -2,6 +2,7 @@ package _063_synchronized_and_volatile.assignments;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import learning._063_synchronized_and_volatile.assignment.StoppableWorker;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

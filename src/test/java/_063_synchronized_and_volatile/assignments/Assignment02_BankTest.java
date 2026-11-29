@@ -6,6 +6,8 @@ import java.time.Duration;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import learning._063_synchronized_and_volatile.assignment.Account;
+import learning._063_synchronized_and_volatile.assignment.Bank;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

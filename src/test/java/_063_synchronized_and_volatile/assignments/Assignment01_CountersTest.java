@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import learning._063_synchronized_and_volatile.assignment.LockedCounter;
+import learning._063_synchronized_and_volatile.assignment.SafeCounter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
