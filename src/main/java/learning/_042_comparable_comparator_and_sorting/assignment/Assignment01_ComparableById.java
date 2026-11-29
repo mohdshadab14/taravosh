@@ -17,7 +17,10 @@ public class Assignment01_ComparableById {
 
     public static void sortNaturally(List<Employee> list) {
         // TODO
-        throw new UnsupportedOperationException("TODO");
+        list.sort(Comparator.comparing(Employee::getId));
+        System.out.println("Employee list auto sorted");
+      list.forEach(System.out::println);
+        //throw new UnsupportedOperationException();
     }
 
     public static Employee findById(List<Employee> sortedList, int id) {

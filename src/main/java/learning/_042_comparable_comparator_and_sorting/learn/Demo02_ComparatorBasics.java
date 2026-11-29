@@ -13,6 +13,18 @@ public class Demo02_ComparatorBasics {
         }
     }
 
+    static class MarksComparator implements Comparator<Student> {
+        @Override
+        public int compare(Student a, Student b) {
+          //  return Double.compare(a.getMarks(), b.getMarks());
+            if(a.getMarks() == b.getMarks()){
+                return Integer.compare(a.getId(), b.getId());
+            }else {
+                return Double.compare(a.getMarks(), b.getMarks());
+            }
+        }
+    }
+
     public static void main(String[] args) {
         List<Student> list = new ArrayList<>(List.of(
                 new Student(103, "Ravi", 78.5, "Delhi"),
@@ -21,8 +33,14 @@ public class Demo02_ComparatorBasics {
                 new Student(104, "Bela", 85.0, "Delhi")));
 
         // Style 1: named class
-        list.sort(new NameComparator());
+        list.sort(new NameComparator()); //sort call the compare()
+         //Student st = new Student();
         System.out.println("By name (named class):");
+        list.forEach(System.out::println);
+
+        //Style 1: marks sort
+        list.sort(new MarksComparator());
+        System.out.println("By name (marks sorting)");
         list.forEach(System.out::println);
 
         // Style 2: anonymous inner class
@@ -30,6 +48,7 @@ public class Demo02_ComparatorBasics {
             @Override
             public int compare(Student a, Student b) {
                 return Double.compare(b.getMarks(), a.getMarks()); // descending: swap a & b
+
             }
         });
         System.out.println("\nBy marks DESC (anonymous class):");

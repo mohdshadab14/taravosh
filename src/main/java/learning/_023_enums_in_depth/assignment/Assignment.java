@@ -1,5 +1,6 @@
 package learning._023_enums_in_depth.assignment;
 
+import java.time.temporal.WeekFields;
 import java.util.*;
 
 /**
@@ -26,11 +27,16 @@ public class Assignment {
     // =====================================================================
     enum Day {
         // TODO: declare the 7 constants here, ending with a semicolon
-        PLACEHOLDER;   // TODO: delete this line after adding the real constants
+        SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY;
+        //PLACEHOLDER;   // TODO: delete this line after adding the real constants
 
         boolean isWeekend() {
             // TODO: return true for SATURDAY and SUNDAY, false otherwise
-            return false;
+//            if(this == SATURDAY || this == SUNDAY){
+//                return true;
+//            }
+//      return false;
+            return this == SATURDAY || this == SUNDAY;
         }
     }
 

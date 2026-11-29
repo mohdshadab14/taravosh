@@ -12,20 +12,22 @@ public class Demo01_ComparableBasics {
 
         List<String> names = new ArrayList<>(List.of("Zara", "amit", "Bob", "Charlie"));
         Collections.sort(names);                      // case-sensitive: uppercase before lowercase
-        System.out.println("Sorted strings: " + names);
+        System.out.println("Sorted strings: " + names); //sirt will start with CAPS and then lower case
 
         // 2. Our own class: Student.compareTo -> by id
         List<Student> list = new ArrayList<>(List.of(
                 new Student(103, "Ravi", 78.5, "Delhi"),
-                new Student(101, "Anita", 91.0, "Mumbai"),
+                new Student(101, "Zara", 91.0, "Mumbai"),
                 new Student(102, "Kiran", 85.0, "Pune")));
 
-        Collections.sort(list);                       // uses compareTo
+        Collections.sort(list);                       // uses compareTo // the compareTo method is defined in the STUDENT CLASS
         System.out.println("\nCollections.sort(list):");
         list.forEach(System.out::println);
 
         // 3. Arrays
-        Student[] arr = { new Student(5, "E", 50, "X"), new Student(2, "B", 60, "Y"), new Student(9, "I", 70, "Z") };
+        Student[] arr = { new Student(5, "E", 50, "X"),
+                                new Student(2, "B", 60, "Y"),
+                                new Student(9, "I", 70, "Z") };
         Arrays.sort(arr);
         System.out.println("\nArrays.sort(arr): " + Arrays.toString(arr));
 

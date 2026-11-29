@@ -11,9 +11,9 @@ public class Demo04_SortingApis {
         Arrays.sort(prims);
         System.out.println("int[] sorted: " + Arrays.toString(prims));
 
-        // Sort only a range [from, to)
+        // Sort only a range [from, to)  //methametical way of represents TO) is not included
         int[] part = {9, 8, 7, 3, 2, 1};
-        Arrays.sort(part, 1, 5);
+        Arrays.sort(part, 1, 5); //toIndex is not included.
         System.out.println("Range sort  : " + Arrays.toString(part));
 
         // Descending for primitives -> box first
@@ -49,7 +49,27 @@ public class Demo04_SortingApis {
         Collections.sort(list);
         int idx = Collections.binarySearch(list, new Student(2, "?", 0, "?"));
         System.out.println("binarySearch id=2 -> index " + idx);
-
+//binary serach example
+        int[] a = {1 , 2, 3, 4, 5, 8, 10, 11, 13};
+        for(int i =0; i<a.length; i++){
+            if(a[i]==10){
+                System.out.println(i);
+            }
+        }
+        // Reverse / shuffle
+        int k = 2;
+        int left = 0; int right = a.length-1;
+        while(left<=right){
+            int mid = (left+right)/2;
+            if(a[mid]==k) {
+                System.out.println(mid);
+                break;
+            }else if(a[mid]>k){
+                right = mid-1;
+            }else{
+                left = mid+1;
+            }
+        }
         // Reverse / shuffle
         Collections.reverse(list);
         System.out.println("reversed: " + ids(list));

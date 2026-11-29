@@ -27,7 +27,9 @@ public class Student implements Comparable<Student> {
     /** Natural order: id ascending. Use Integer.compare, never "this.id - o.id" (overflow!). */
     @Override
     public int compareTo(Student other) {
-        return Integer.compare(this.id, other.id);
+       return Integer.compare(this.id, other.id);
+       // return this.name.compareTo(other.name);
+        //return Double.compare(this.marks, other.marks);
     }
 
     // Keep equals/hashCode CONSISTENT with compareTo (both use id only)
