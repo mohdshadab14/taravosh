@@ -15,3 +15,8 @@ spring:
       connection-timeout: 30000
 server:
   port: ${PORT:8080}
+
+learning:
+  api:
+    provider-base-url: ${PROVIDER_BASE_URL:http://localhost:8081}
+    external-base-url: ${EXTERNAL_API_BASE_URL:https://jsonplaceholder.typicode.com}
